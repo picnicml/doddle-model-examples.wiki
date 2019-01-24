@@ -19,3 +19,5 @@ val data = loadCsvDataset(new File("/path/to/local/data/dataset.csv"), naString 
 // 'label' is the last column
 val (x, y) = (data(::, 0 to -2), data(::, -1))
 ```
+
+A fully working code example can be found [here](https://github.com/picnicml/doddle-model-examples/blob/master/src/main/scala/io/picnicml/doddlemodel/examples/misc/ReadingDataExample.scala).
