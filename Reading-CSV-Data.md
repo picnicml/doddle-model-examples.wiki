@@ -14,10 +14,11 @@ NA,3.5,1.4,0.2,Iris Setosa
 
 The file can then be read with the following function:
 ```scala
-val data = loadCsvDataset(new File("/path/to/local/data/dataset.csv"), naString = "NA")
+val (data, featureIndex) = loadCsvDataset(new File("/path/to/local/data/dataset.csv"), naString = "NA")
 
 // 'label' is the last column
 val (x, y) = (data(::, 0 to -2), data(::, -1))
+val fixedFeatureIndex = featureIndex(0 until x.cols)
 ```
 
 A fully working code example can be found [here](https://github.com/picnicml/doddle-model-examples/blob/master/src/main/scala/io/picnicml/doddlemodel/examples/misc/ReadingDataExample.scala).
