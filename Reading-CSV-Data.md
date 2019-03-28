@@ -16,7 +16,7 @@ The file can then be read with the following function:
 ```scala
 val (data, featureIndex) = loadCsvDataset(new File("/path/to/local/data/dataset.csv"), naString = "NA")
 
-// 'label' is the last column, drop it from data and feature index
+// 'label' is the last column, drop it from features and feature index
 val (x, y) = (data(::, 0 to -2), data(::, -1))
 val fixedFeatureIndex = featureIndex.drop(x.cols)
 ```
