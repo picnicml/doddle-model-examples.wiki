@@ -16,9 +16,9 @@ The file can then be read with the following function:
 ```scala
 val (data, featureIndex) = loadCsvDataset(new File("/path/to/local/data/dataset.csv"), naString = "NA")
 
-// 'label' is the last column
+// 'label' is the last column, drop it from data and feature index
 val (x, y) = (data(::, 0 to -2), data(::, -1))
-val fixedFeatureIndex = featureIndex(0 until x.cols)
+val fixedFeatureIndex = featureIndex.drop(x.cols)
 ```
 
 A fully working code example can be found [here](https://github.com/picnicml/doddle-model-examples/blob/master/src/main/scala/io/picnicml/doddlemodel/examples/misc/ReadingDataExample.scala).
